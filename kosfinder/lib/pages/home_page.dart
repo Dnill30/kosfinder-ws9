@@ -48,8 +48,18 @@ class _HomePageState extends State<HomePage> {
           if (snap.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
           }
-          if (snap.hasError || snap.data == null) {
-            return const Center(child: Text('Gagal memuat profil'));
+          if (snap.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text('Error: ${snap.error}'),
+              ),
+            );
+          }
+          if (snap.data == null) {
+            return const Center(
+              child: Text('Data profil tidak ditemukan di tabel profiles'),
+            );
           }
           final p = snap.data!;
           return ListView(
