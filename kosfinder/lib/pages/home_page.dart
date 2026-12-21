@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../services/profile_service.dart';
+import '../widgets/role_guard.dart';
 import 'login_page.dart';
 
 class HomePage extends StatefulWidget {
@@ -67,6 +68,53 @@ class _HomePageState extends State<HomePage> {
                 leading: const Icon(Icons.badge),
                 title: const Text('Role'),
                 subtitle: Text(p.role),
+              ),
+              const Divider(height: 32),
+
+              // Semua user yang login bisa melihat daftar kos
+              ListTile(
+                leading: const Icon(Icons.search),
+                title: const Text('Cari Kos'),
+                subtitle: const Text('Lihat daftar kos yang tersedia'),
+                onTap: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Fitur Cari Kos')),
+                  );
+                },
+              ),
+
+              // Hanya owner & admin yang bisa melihat menu Kelola Kos
+              RoleGuard(
+                role: p.role,
+                allowedRoles: const ['owner', 'admin'],
+                child: ListTile(
+                  leading: const Icon(Icons.home_work),
+                  title: const Text('Kelola Kos'),
+                  subtitle: const Text('Tambah atau edit data kos Anda'),
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Fitur Kelola Kos (Owner/Admin)'),
+                      ),
+                    );
+                  },
+                ),
+              ),
+
+              // Hanya admin yang bisa melihat Panel Admin
+              RoleGuard(
+                role: p.role,
+                allowedRoles: const ['admin'],
+                child: ListTile(
+                  leading: const Icon(Icons.admin_panel_settings),
+                  title: const Text('Panel Admin'),
+                  subtitle: const Text('Kelola semua pengguna dan data kos'),
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Fitur Panel Admin')),
+                    );
+                  },
+                ),
               ),
             ],
           );
