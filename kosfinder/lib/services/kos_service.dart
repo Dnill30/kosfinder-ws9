@@ -5,12 +5,12 @@ class KosService {
 
   String get _uid => _client.auth.currentUser!.id;
 
-  Future<List<Map<String, dynamic>>> fetchAll() async {
+  Future<List>> fetchAll() async {
     final data = await _client
         .from('kos')
         .select()
         .order('created_at', ascending: false);
-    return List<Map<String, dynamic>>.from(data);
+    return List>.from(data);
   }
 
   Future<void> add({
